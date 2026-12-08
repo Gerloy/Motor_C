@@ -16,7 +16,10 @@ enum ShaderType {
 //	GLenum type;
 //} Shader;
 
+//Crea un shader con el codigo que se le pase
 unsigned int Create_Shader (const char *source, const unsigned int type);
+//Borra el shader que se le pasa
+void Shader_Delete(int * id);
 
 //GLenum getID(Shader *shader){
 //	return shader->id;

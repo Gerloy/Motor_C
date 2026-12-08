@@ -9,4 +9,7 @@ struct Texture{
 	unsigned int *texture;
 } typedef Texture;
 
+//Crea una textura nueva
 void Texture_Init(Texture * texture, const char * path);
+//Borra la textura que se le pase
+void Texture_Delete(Texture * texture);

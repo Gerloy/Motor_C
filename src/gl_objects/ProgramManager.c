@@ -14,20 +14,29 @@ void ProgramManager_AddProgramFromFile(ProgramManager *manager, const char *path
 	}	
 	
 	manager->count ++;
-	Program_Init(manager->node[manager->count].program, path);
+	ProgramNode * nodo_nuevo = manager->node;
+	nodo_nuevo += manager->count;
+	Program_Init(nodo_nuevo->program, path);
 }
 
 Program *ProgramManager_GetProgramFromID(ProgramManager *manager, int id){
-	return manager->node[id].program;
+
+	ProgramNode * nodo_return = manager->node;
+	if(id < manager->count){
+		nodo_return += id;
+	}
+	return nodo_return->program;
 }
 
 Program *ProgramManager_GetProgramFromName(ProgramManager *manager, char _name[32]){
 	int i;
-	//Se supone que la division va a devolver un entero si o si
-	for (i=0; i<(sizeof(*manager->node) / sizeof(manager->node[0])); i++){
-		if (manager->node[i].name == _name){
-			return manager->node[i].program;
+	ProgramNode * nodo = manager->node;
+
+	for (i=0; i<manager->count; i++){
+		if (nodo->name == _name){
+			return nodo->program;
 		} 
+		nodo++;
 	}
 	printf("No se encontro el program");
 	return NULL;
@@ -35,12 +44,12 @@ Program *ProgramManager_GetProgramFromName(ProgramManager *manager, char _name[3
 
 void ProgramManager_Clean(ProgramManager *manager){
 	int i;
-	for (i=sizeof(*manager->node) / sizeof(manager->node[0]);i>=0;i--){
-		if(i<=manager->count){
-			manager->node[i].name[0] = '\0';
-			Program_Delete(manager->node[i].program);
-		}
-		free(&manager->node[i]);
+	ProgramNode * nodo_actual = manager->node;
+	nodo_actual += manager->count-1;
+	for (i=manager->count-1;i>=0;i--){
+		Program_Delete(nodo_actual->program);
+		nodo_actual --;
 	}
+	free(manager->node);
 
 }

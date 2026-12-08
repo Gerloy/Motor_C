@@ -1,4 +1,5 @@
 #include "gl_objects/Texture.h"
+#include <GL/gl.h>
 
 void Texture_Init(Texture * texture, const char * path){
 
@@ -30,4 +31,9 @@ void Texture_Init(Texture * texture, const char * path){
 	texture->width = width;
 	texture->height = height;
 	texture->texture = p_texture;
+}
+
+void Texture_Delete(Texture * texture){
+	glDeleteTextures(1,texture->texture);
+	//free(texture);
 }

@@ -3,7 +3,7 @@
 #include <GL/gl.h>
 #include <SDL2/SDL.h>
 #include "SDL_error.h"
-#include <stdio.h>
+//#include <stdio.h>
 #include <SDL2/SDL_video.h>
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_render.h>

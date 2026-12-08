@@ -8,7 +8,7 @@ typedef struct VertexBuffer{
 	unsigned int rendererID;
 } VertexBuffer;
 
-void VertexBuffer_init(VertexBuffer *vbuffer, const unsigned int *_data, const unsigned int size);
+void VertexBuffer_init(VertexBuffer *vbuffer, float * _data, const unsigned int size);
 
 void VertexBuffer_bind(VertexBuffer *vbuffer);
 void VertexBuffer_unbind();

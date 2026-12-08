@@ -8,14 +8,14 @@ int ventana_init(Ventana *_vent, unsigned int _width, unsigned int _height){
 
 	if(!_vent->ventana){
 		printf("Error creando la ventana:\n");
-		printf(SDL_GetError());
+		printf("%s",SDL_GetError());
 		return -1;
 	}
 
 
 	if(!SDL_GL_CreateContext(_vent->ventana)){
 		printf("Error creando el contexto de OpenGL\n");
-		printf(SDL_GetError());
+		printf("%s",SDL_GetError());
 	
 	}
 
@@ -23,7 +23,7 @@ int ventana_init(Ventana *_vent, unsigned int _width, unsigned int _height){
 
 	if (!_vent->renderer){
 		printf("Error creando el rendere\n");
-		printf(SDL_GetError());
+		printf("%s",SDL_GetError());
 		return -1;
 	}
 

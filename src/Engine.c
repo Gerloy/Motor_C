@@ -1,16 +1,17 @@
 #include "Engine.h"
 
+//Asigna valores por defecto a varias opciones de como se van a usar OpenGL y SDL
 int Engine_init(Engine *_eng, int _w, int _h){
 
 	if (SDL_Init(SDL_INIT_VIDEO)>0){
 		printf("Error al iniciar SDL_Video: \n");
-		printf(SDL_GetError());
+		printf("%s",SDL_GetError());
 		return -1;
 	}
 
 	if (IMG_Init(IMG_INIT_JPG | IMG_INIT_PNG) == 0){
 		printf("Error iniciando el cargador de imagenes: \n");
-		printf(IMG_GetError());
+		printf("%s",IMG_GetError());
 		return -1;
 	}
 

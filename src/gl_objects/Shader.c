@@ -23,3 +23,7 @@ unsigned int Create_Shader(const char *source, unsigned int type){
 
 	return id;
 }
+
+void Shader_Delete(int *id){
+	glDeleteShader(*id);
+}
